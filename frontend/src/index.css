@@ -5,6 +5,7 @@
 html, body, #root {
   height: 100%;
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background-color: #1f1f1f; /* dark background */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
 }

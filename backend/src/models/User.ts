@@ -7,6 +7,8 @@ export interface IUser extends Document {
   name: string;
   role: 'user' | 'admin';
   budget?: number; // optional budget in USD
+  plan: 'free' | 'pro' | 'enterprise';
+  planExpiresAt?: Date;
   comparePassword(candidate: string): Promise<boolean>;
 }
 
@@ -17,6 +19,8 @@ const UserSchema: Schema<IUser> = new mongoose.Schema(
     name: { type: String, required: true },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     budget: { type: Number, default: 0 },
+    plan: { type: String, enum: ['free', 'pro', 'enterprise'], default: 'free' },
+    planExpiresAt: { type: Date },
   },
   { timestamps: true }
 );

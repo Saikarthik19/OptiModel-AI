@@ -131,24 +131,24 @@ const CostTracking: React.FC = () => {
     }));
 
   return (
-    <div className="flex h-screen bg-[#070b14] text-slate-100 overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#f8fafc] text-zinc-900 overflow-hidden font-sans">
       <Sidebar />
 
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         {/* Header */}
-        <header className="px-8 py-5 border-b border-slate-800 bg-[#0a0f1d] flex flex-wrap items-center justify-between gap-4">
+        <header className="px-8 py-5 border-b border-zinc-200 bg-white flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+            <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-500/30 text-emerald-700">
               <Coins className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+              <h1 className="text-xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
                 Cost Analytics & Budget Management
-                <span className="px-2 py-0.5 text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full font-mono">
+                <span className="px-2 py-0.5 text-xs bg-emerald-50 text-emerald-700 border border-emerald-500/30 rounded-full font-mono">
                   Real Financial Telemetry
                 </span>
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-600">
                 Track input/output tokens, per-provider financial expenditure, and set enforceable budget limits.
               </p>
             </div>
@@ -156,7 +156,7 @@ const CostTracking: React.FC = () => {
 
           <button
             onClick={fetchData}
-            className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition"
+            className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-800 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 rounded-lg transition"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Refresh</span>
@@ -164,7 +164,7 @@ const CostTracking: React.FC = () => {
         </header>
 
         {error && (
-          <div className="mx-8 mt-6 p-4 bg-rose-500/10 border border-rose-500/30 text-rose-400 rounded-xl text-xs flex items-center gap-2">
+          <div className="mx-8 mt-6 p-4 bg-rose-50 border border-rose-500/30 text-rose-700 rounded-xl text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4" />
             <span>{error}</span>
           </div>
@@ -173,33 +173,33 @@ const CostTracking: React.FC = () => {
         <div className="p-8 space-y-8">
           {/* Top Banner: Total Spend & Budget Progress */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#0e1424] border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+            <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-600">
                   Total Estimated AI Spend
                 </span>
-                <div className="text-4xl font-extrabold text-emerald-400 mt-2 font-mono">
+                <div className="text-4xl font-extrabold text-emerald-700 mt-2 font-mono">
                   ${overview.totalCostUSD.toFixed(6)}
                 </div>
-                <p className="text-xs text-slate-400 mt-2">
+                <p className="text-xs text-zinc-600 mt-2">
                   Aggregated across Google Gemini, Groq Cloud, and Mistral AI calls.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-500 font-mono">
+              <div className="mt-4 pt-3 border-t border-zinc-200 text-[11px] text-zinc-500 font-mono">
                 No simulated or fabricated financial data
               </div>
             </div>
 
-            <div className="bg-[#0e1424] border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+            <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Budget Ceiling</span>
-                <div className="text-4xl font-extrabold text-white mt-2 font-mono">${overview.budgetUSD.toFixed(2)}</div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-600">Monthly Budget Ceiling</span>
+                <div className="text-4xl font-extrabold text-zinc-900 mt-2 font-mono">${overview.budgetUSD.toFixed(2)}</div>
                 <div className="mt-3 space-y-1.5">
-                  <div className="flex justify-between text-xs text-slate-400">
+                  <div className="flex justify-between text-xs text-zinc-600">
                     <span>Budget Consumed:</span>
-                    <span className="font-semibold text-emerald-400 font-mono">{overview.budgetUsedPercent}%</span>
+                    <span className="font-semibold text-emerald-700 font-mono">{overview.budgetUsedPercent}%</span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                  <div className="w-full bg-zinc-100 rounded-full h-2.5 overflow-hidden">
                     <div
                       className={`h-2.5 rounded-full transition-all duration-500 ${
                         overview.budgetUsedPercent > 80 ? 'bg-rose-500' : 'bg-emerald-500'
@@ -209,32 +209,32 @@ const CostTracking: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-500">
+              <div className="mt-4 pt-3 border-t border-zinc-200 text-[11px] text-zinc-500">
                 Rule: Warns and blocks queries exceeding threshold
               </div>
             </div>
 
             {/* Set Budget Form */}
-            <div className="bg-[#0e1424] border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+            <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-600">
                   Update Budget Ceiling
                 </span>
                 <form onSubmit={handleUpdateBudget} className="mt-3 space-y-3">
-                  <div className="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2">
-                    <DollarSign className="w-4 h-4 text-emerald-400" />
+                  <div className="flex items-center gap-2 bg-zinc-50 border border-zinc-300 rounded-xl px-3 py-2">
+                    <DollarSign className="w-4 h-4 text-emerald-700" />
                     <input
                       type="number"
                       step="0.50"
                       min="1"
                       value={newBudget}
                       onChange={(e) => setNewBudget(e.target.value)}
-                      className="bg-transparent text-xs text-white font-mono w-full focus:outline-none"
+                      className="bg-transparent text-xs text-zinc-900 font-mono w-full focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold transition shadow-md shadow-indigo-600/30"
+                    className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-semibold transition shadow-md shadow-emerald-600/30"
                   >
                     Save Limit
                   </button>
@@ -242,7 +242,7 @@ const CostTracking: React.FC = () => {
               </div>
 
               {budgetSuccess && (
-                <div className="text-[11px] text-emerald-400 mt-2 flex items-center gap-1 font-medium">
+                <div className="text-[11px] text-emerald-700 mt-2 flex items-center gap-1 font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{budgetSuccess}</span>
                 </div>
@@ -253,12 +253,12 @@ const CostTracking: React.FC = () => {
           {/* Visual Analytics */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Token Distribution */}
-            <div className="bg-[#0e1424] border border-slate-800 rounded-2xl p-6 shadow-xl">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-1">
-                <Activity className="w-4 h-4 text-purple-400" />
+            <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm">
+              <h3 className="text-sm font-bold text-zinc-900 flex items-center gap-2 mb-1">
+                <Activity className="w-4 h-4 text-teal-700" />
                 Aggregated Token Consumption
               </h3>
-              <p className="text-xs text-slate-400 mb-4">Input Prompt Tokens vs Assistant Output Tokens</p>
+              <p className="text-xs text-zinc-600 mb-4">Input Prompt Tokens vs Assistant Output Tokens</p>
 
               <div className="h-60">
                 <ResponsiveContainer width="100%" height="100%">
@@ -266,7 +266,7 @@ const CostTracking: React.FC = () => {
                     <XAxis dataKey="name" stroke="#64748b" fontSize={11} />
                     <YAxis stroke="#64748b" fontSize={11} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px' }}
+                      contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e4e7', color: '#18181b', borderRadius: '8px' }}
                       formatter={(val: any) => [val.toLocaleString() + ' tokens', 'Volume']}
                     />
                     <Bar dataKey="tokens" radius={[6, 6, 0, 0]}>
@@ -280,37 +280,37 @@ const CostTracking: React.FC = () => {
             </div>
 
             {/* Provider Breakdown */}
-            <div className="bg-[#0e1424] border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+            <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-1">
-                  <Layers className="w-4 h-4 text-blue-400" />
+                <h3 className="text-sm font-bold text-zinc-900 flex items-center gap-2 mb-1">
+                  <Layers className="w-4 h-4 text-blue-700" />
                   Provider Breakdown & Unit Pricing
                 </h3>
-                <p className="text-xs text-slate-400 mb-4">Pricing structure per 1 Million tokens</p>
+                <p className="text-xs text-zinc-600 mb-4">Pricing structure per 1 Million tokens</p>
 
                 <div className="space-y-3">
-                  <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+                  <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200 flex items-center justify-between text-xs">
                     <div>
-                      <div className="font-semibold text-white">Google Gemini 3.5 Flash Lite</div>
-                      <div className="text-[11px] text-slate-400">$0.075 / 1M in • $0.30 / 1M out</div>
+                      <div className="font-semibold text-zinc-900">Google Gemini 3.5 Flash Lite</div>
+                      <div className="text-[11px] text-zinc-600">$0.075 / 1M in • $0.30 / 1M out</div>
                     </div>
-                    <span className="font-mono text-indigo-300 font-semibold">Tier 1 Fast/Cheap</span>
+                    <span className="font-mono text-emerald-700 font-semibold">Tier 1 Fast/Cheap</span>
                   </div>
 
-                  <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+                  <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200 flex items-center justify-between text-xs">
                     <div>
-                      <div className="font-semibold text-white">Groq Cloud (Qwen 27B / GPT-OSS)</div>
-                      <div className="text-[11px] text-slate-400">$0.05 / 1M in • $0.08 / 1M out</div>
+                      <div className="font-semibold text-zinc-900">Groq Cloud (Qwen 27B / GPT-OSS)</div>
+                      <div className="text-[11px] text-zinc-600">$0.05 / 1M in • $0.08 / 1M out</div>
                     </div>
-                    <span className="font-mono text-purple-300 font-semibold">Tier 2 Ultra-Fast</span>
+                    <span className="font-mono text-teal-700 font-semibold">Tier 2 Ultra-Fast</span>
                   </div>
 
-                  <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+                  <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200 flex items-center justify-between text-xs">
                     <div>
-                      <div className="font-semibold text-white">Mistral AI (ministral-8b-latest)</div>
-                      <div className="text-[11px] text-slate-400">$0.10 / 1M in • $0.10 / 1M out</div>
+                      <div className="font-semibold text-zinc-900">Mistral AI (ministral-8b-latest)</div>
+                      <div className="text-[11px] text-zinc-600">$0.10 / 1M in • $0.10 / 1M out</div>
                     </div>
-                    <span className="font-mono text-amber-300 font-semibold">Tier 3 Reasoning</span>
+                    <span className="font-mono text-amber-700 font-semibold">Tier 3 Reasoning</span>
                   </div>
                 </div>
               </div>

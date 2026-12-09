@@ -17,7 +17,7 @@
 
 **OptiModel AI** is an enterprise-ready, cost-optimized AI orchestration platform engineered to dynamically auto-route natural language requests across multiple state-of-the-art Large Language Model (LLM) providers with real-time cost detection. By combining semantic task classification, context window requirements, real-time cost-per-token detection metrics, and automated fault-tolerant fallback, OptiModel AI delivers maximum response accuracy and ultra-low latency while slashing operational inference costs.
 
-The platform provides a unified interface incorporating **dynamic multi-model auto-routing** (Google Gemini, Groq Cloud, Mistral AI), **Retrieval-Augmented Generation (RAG)** over uploaded knowledge documents, **prompt injection security guardrails**, **granular token/cost FinOps telemetry**, and an **integrated 10-scenario evaluation benchmark suite**.
+The platform provides a unified interface incorporating **dynamic multi-model auto-routing** (Google Gemini, Groq Cloud, OpenRouter), **Retrieval-Augmented Generation (RAG)** over uploaded knowledge documents, **prompt injection security guardrails**, **time-series token/cost FinOps telemetry**, **Razorpay subscription billing with UPI QR checkout**, **5-language i18n support**, and an **integrated 10-scenario evaluation benchmark suite**.
 
 ---
 
@@ -27,7 +27,7 @@ The platform provides a unified interface incorporating **dynamic multi-model au
 OptiModel AI automatically classifies incoming tasks and dispatches prompts to the optimal LLM provider rather than relying on a single static model:
 * **Groq Cloud (`qwen/qwen3.8-27b`)**: Selected for technical code generation, bash scripting, and fast conversational interactions delivering sub-400ms ultra-low inference latency.
 * **Google Gemini (`gemini-3.5-flash-lite`)**: Selected for long-context synthesis, creative prose, and document intelligence leveraging its 1,000,000-token context window and cost efficiency.
-* **Mistral AI (`ministral-8b-latest`)**: Selected for complex multi-step reasoning, architectural trade-offs, and symbolic logic.
+* **OpenRouter (`openrouter/free`)**: Selected for complex multi-step reasoning, architectural trade-offs, and symbolic logic.
 * **Manual Override**: Users can pin any session or prompt to a specific provider model at any time.
 
 ### 2. 🛡️ Fault-Tolerant Resilience & Graceful Fallback
@@ -45,12 +45,17 @@ OptiModel AI automatically classifies incoming tasks and dispatches prompts to t
 * **Stage 1 Security Layer**: Real-time heuristic and regex pattern matching detects system prompt overrides, delimiter manipulation (`ignore previous instructions`), and role hijacking attempts.
 * **Automated Flagging**: Sanitizes potentially malicious payloads, logs security telemetry, and flags suspicious interactions in the administrative operations portal.
 
-### 5. 💰 FinOps & Token Cost Telemetry
+### 5. 💰 FinOps, Time-Series Usage & Razorpay Billing
 * Precise token accounting tracking input prompt tokens and output completion tokens for every single interaction.
 * Real-time USD cost calculation based on exact published provider pricing tiers.
-* Live operational dashboards displaying cumulative expenditure, provider distribution breakdown, and average latency metrics.
+* **Time-Series Token Usage & Spike Chart**: Interactive Recharts `AreaChart` tracking token spikes over time per AI request.
+* **Razorpay Subscription Billing (`/billing` & `/payment`)**: Free Starter (`₹0`), Pro FinOps (`₹499/mo`), and Enterprise AI (`₹1,999/mo`) plans with Razorpay order creation, HMAC-SHA256 signature verification, and a full-page **UPI QR Code Demo Gateway** (`/payment`).
 
-### 6. 🧪 Comprehensive 10-Scenario Evaluation Suite
+### 6. 🌐 Multi-Language (i18n) & Eye-Comfort Light UI
+* Built-in language switcher supporting **English (`en`)**, **Hindi (`hi`)**, **Telugu (`te`)**, **Spanish (`es`)**, and **French (`fr`)** with `localStorage` persistence.
+* Clean, high-contrast eye-comfort light theme (`#f8fafc` / `#ffffff` surfaces with deep charcoal text and forest-emerald accents) paired with a custom geometric `BrandLogo`.
+
+### 7. 🧪 Comprehensive 10-Scenario Evaluation Suite
 Includes an in-browser Evaluation Center capable of executing automated test runs against 10 critical operational dimensions:
 1. **Factual Recall Accuracy** (Historical & scientific correctness)
 2. **Context-Grounded RAG Retrieval** (Precision against uploaded knowledge bases)
@@ -117,42 +122,40 @@ flowchart TD
 | **Fast Conversational** | Greetings, short Q&A, definitions, `< 150 tokens` | **Groq Cloud** | `qwen/qwen3.8-27b` | Sub-400ms ultra-low latency response | Gemini 3.5 Flash Lite |
 | **RAG Document Intelligence** | `useRAG: true`, document synthesis, policy audit | **Google Gemini** | `gemini-3.5-flash-lite` | 1,000,000 token context window, source citations | Groq Qwen 27B |
 | **Creative Writing** | Poetry, narrative, essay, storytelling, roleplay | **Google Gemini** | `gemini-3.5-flash-lite` | Multi-turn compositional natural language | Groq Qwen 27B |
-| **Complex Reasoning** | Architecture trade-offs, logic puzzles, proofs | **Mistral AI** | `ministral-8b-latest` | Multi-step symbolic and analytical deduction | Groq / Gemini |
+| **Complex Reasoning** | Architecture trade-offs, logic puzzles, proofs | **OpenRouter** | `openrouter/free` | Multi-step symbolic and analytical deduction | Groq / Gemini |
 
 ---
 
 ## 📁 Repository Structure
 
 ```text
-Nexsus-AI/
+OptiModel-AI/
 ├── backend/                        # Node.js + Express + TypeScript Backend
 │   ├── src/
 │   │   ├── config/                 # Database & environment configurations
 │   │   │   └── database.ts         # MongoDB Mongoose connection handler
 │   │   ├── controllers/            # API Route Controllers
 │   │   │   ├── authController.ts   # JWT User Authentication (Register/Login/Me)
+│   │   │   ├── billingController.ts# Razorpay order creation, verification & plans
 │   │   │   ├── chatController.ts   # Multi-turn chat, RAG ingestion & routing
-│   │   │   ├── documentController.ts# PDF file upload & chunking pipeline
-│   │   │   ├── evaluationController.ts # 10 automated test scenarios
-│   │   │   ├── operationsController.ts # Health & provider status monitoring
-│   │   │   └── statsController.ts  # Token FinOps & cost aggregation
+│   │   │   └── documentController.ts# PDF file upload & chunking pipeline
 │   │   ├── middleware/             # Auth JWT guard & Global Error Handlers
 │   │   ├── models/                 # Mongoose Data Models
-│   │   │   ├── User.ts             # User schema with bcrypt hashing
+│   │   │   ├── User.ts             # User schema with bcrypt hashing & plan tier
+│   │   │   ├── Payment.ts          # Razorpay/Demo payment order & status records
 │   │   │   ├── Conversation.ts     # Chat session metadata
 │   │   │   ├── Message.ts          # Individual messages with routing telemetry
 │   │   │   ├── Document.ts         # Ingested PDF document records
 │   │   │   └── DocumentChunk.ts    # Extracted text chunks with embeddings
-│   │   ├── routes/                 # Express route definitions
+│   │   ├── routes/                 # Express route definitions (auth, chat, documents, billing, stats, operations, evaluation)
 │   │   ├── services/
 │   │   │   └── llm/                # Multi-Provider Orchestration Engine
-│   │   │   │   ├── geminiProvider.ts   # Google Gemini SDK adapter
-│   │   │   │   ├── groqProvider.ts     # Groq Cloud SDK adapter
-│   │   │   │   ├── openaiProvider.ts   # OpenAI API adapter
-│   │   │   │   ├── providerRegistry.ts # Task Classifier, Router & Fallback
-│   │   │   │   └── tokenEstimator.ts   # Token counting & pricing tables
+│   │   │       ├── geminiProvider.ts   # Google Gemini SDK adapter
+│   │   │       ├── groqProvider.ts     # Groq Cloud SDK adapter
+│   │   │       ├── thirdProvider.ts    # OpenRouter API adapter
+│   │   │       └── providerRegistry.ts # Task Classifier, Router & Fallback
 │   │   ├── utils/                  # Winston logger, vector math & helpers
-│   │   └── server.ts               # Express application entrypoint
+│   │   └── server.ts               # Express application entrypoint + /health
 │   ├── package.json
 │   ├── tsconfig.json
 │   └── .env.example                # Backend environment template
@@ -160,27 +163,35 @@ Nexsus-AI/
 ├── frontend/                       # React 18 + Vite + TailwindCSS Frontend
 │   ├── src/
 │   │   ├── components/             # Reusable UI components
-│   │   │   ├── Navbar.tsx          # Top navigation header
-│   │   │   ├── Sidebar.tsx         # Collapsible dark navigation sidebar
-│   │   │   └── PrivateRoute.tsx    # JWT route authentication guard
+│   │   │   ├── BrandLogo.tsx       # Custom geometric OptiModel SVG logo
+│   │   │   └── Sidebar.tsx         # Collapsible light navigation + language switcher
 │   │   ├── context/
-│   │   │   └── AuthContext.tsx     # Global React Auth & Token state
+│   │   │   ├── AuthContext.tsx     # Global React Auth & Token state
+│   │   │   └── LanguageContext.tsx # 5-language i18n provider (en, hi, te, es, fr)
 │   │   ├── pages/                  # Application Views
-│   │   │   ├── Dashboard.tsx       # Live KPI analytics, charts & quick actions
+│   │   │   ├── Dashboard.tsx       # Live KPIs, Time-Series Token Spike chart & health
 │   │   │   ├── Chat.tsx            # Multi-model chat with live telemetry badges
 │   │   │   ├── RAG.tsx             # PDF upload, vector viewer & query tester
 │   │   │   ├── Evaluation.tsx      # Interactive 10-scenario testing suite
+│   │   │   ├── AIOperations.tsx    # Provider status & security event logs
 │   │   │   ├── CostTracking.tsx    # FinOps breakdown by provider & model
-│   │   │   ├── Operations.tsx      # Provider status & security event logs
-│   │   │   ├── Login.tsx           # Modern dark authentication portal
+│   │   │   ├── Billing.tsx         # Subscription plans & transaction history
+│   │   │   ├── PaymentGateway.tsx  # Full-page UPI QR Code & Card/Netbanking checkout
+│   │   │   ├── Settings.tsx        # Profile, provider overview & language selector
+│   │   │   ├── Login.tsx           # Light eye-comfort authentication portal
 │   │   │   └── Register.tsx        # Account registration
+│   │   ├── utils/
+│   │   │   └── api.ts              # Production-aware API base URL helper
 │   │   ├── App.tsx                 # Root React Router v6 setup
 │   │   └── main.tsx                # React DOM root entrypoint
 │   ├── index.html
 │   ├── package.json
+│   ├── tsconfig.json
 │   ├── vite.config.ts              # Vite config with backend proxy
-│   ├── tailwind.config.js          # Custom dark SaaS theme tokens
+│   ├── tailwind.config.cjs         # TailwindCSS config
 │   └── .env.example                # Frontend environment template
+│
+├── render.yaml                     # Render Blueprint (Backend Web Service + Frontend Static Site)
 │
 ├── docs/                           # Documentation & architecture assets
 ├── sample_test.pdf                 # Sample PDF for immediate RAG testing
@@ -198,7 +209,9 @@ Nexsus-AI/
 * **AI Providers**:
   * Google Gemini API (`@google/generative-ai`)
   * Groq Cloud High-Speed Inference (`groq-sdk`)
-  * Mistral AI API (`mistral` / `openai` client)
+  * OpenRouter API (`openai` SDK with `https://openrouter.ai/api/v1`)
+* **Payments & QR**: `razorpay` Node SDK, `qrcode.react` (UPI QR Code Checkout)
+* **Charts & Markdown**: `recharts`, `react-markdown`
 * **Vector & Document Processing**: `pdf-parse`, local embedding normalizers, vector cosine similarity calculators.
 
 ---
@@ -212,14 +225,15 @@ Nexsus-AI/
 * **API Keys**:
   * [Google AI Studio (Gemini)](https://aistudio.google.com/)
   * [Groq Cloud Console](https://console.groq.com/)
-  * [Mistral AI Console](https://console.mistral.ai/)
+  * [OpenRouter](https://openrouter.ai/)
+  * [Razorpay Dashboard](https://dashboard.razorpay.com/) *(optional — Demo UPI QR Gateway works without keys)*
 
 ---
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/Saikarthik19/Nexsus-AI.git
-cd Nexsus-AI
+git clone https://github.com/Saikarthik19/OptiModel-AI.git
+cd OptiModel-AI
 ```
 
 ---
@@ -240,7 +254,11 @@ MONGODB_URI=mongodb://localhost:27017/nexusai
 # Provider API Keys
 GEMINI_API_KEY=your_google_gemini_api_key
 GROQ_API_KEY=your_groq_cloud_api_key
-MISTRAL_API_KEY=your_mistral_api_key
+OPENROUTER_API_KEY=your_openrouter_api_key
+
+# Razorpay Payment Gateway (Optional - uses Demo UPI QR Gateway if omitted)
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
 ```
 
 Install backend dependencies and compile TypeScript:
@@ -291,27 +309,36 @@ npm run dev
 
 ## 🖥️ Application Walkthrough
 
-### 1. Modern Workspace Dashboard
-Navigate to `http://localhost:5173` and register a new user account.
-* View aggregate metrics: Total AI Requests, Input/Output Tokens, Cumulative USD Expenditure, and Average Response Latency.
-* Access Quick Actions to launch a new chat, ingest knowledge documents, or trigger automated evaluations.
+### 1. Eye-Comfort Workspace Dashboard & Time-Series Analytics
+Navigate to `http://localhost:5173` and register or sign in.
+* **Live KPI Cards**: Track Conversations, Total Messages, Documents Processed, and Total API Cost vs. Budget.
+* **Time-Series Token Usage & Spikes (`AreaChart`)**: Visualize token usage over time with real spikes per AI request and hover tooltips.
+* **Provider Health & Recent Activity**: Monitor Google Gemini, Groq Cloud, and OpenRouter connectivity, recent chats, uploaded PDFs, and evaluation results.
+* **Multi-Language Support**: Switch between **English, हिन्दी (Hindi), తెలుగు (Telugu), Español, and Français** from the Sidebar, Login page, or Settings.
 
 ### 2. Multi-Model Chat Assistant
-* **Model Dropdown**: Choose `Auto (Task-Aware Routing)` or manually select **Google Gemini**, **Groq Cloud**, or **OpenAI**.
+* **Model Dropdown**: Choose `Auto (Task-Aware Routing)` or manually select **Google Gemini**, **Groq Cloud**, or **OpenRouter**.
 * **RAG Toggle**: Toggle the **RAG Document Knowledge** switch to ground answers in uploaded PDFs.
 * **Assistant Message Telemetry**: Each response displays:
-  * Brand badge identifying the executed provider (**Groq Cloud**, **Google Gemini**, or **OpenAI**).
-  * Routing mode badge (`Auto-Routed` vs `Manual`).
-  * Classifier rationale pill detailing why that specific model was chosen.
-  * Live token count and USD cost calculation.
-  * Resilience alert banner if an automatic fallback was engaged.
+  * Brand badge identifying the executed provider (**Groq Cloud**, **Google Gemini**, or **OpenRouter**).
+  * Routing mode badge (`Auto-Routed` vs `Manual`), classifier rationale, live token count, USD cost, and fallback alerts if triggered.
 
-### 3. Document Knowledge & RAG Center
+### 3. Subscriptions & Razorpay UPI QR Payment Gateway (`/billing` & `/payment`)
+* **Direct Payment Gateway Checkout**: Clicking **Upgrade with Razorpay** opens Razorpay Checkout when live/test keys are configured, or redirects directly to the dedicated **`/payment`** Demo Gateway featuring a scannable **UPI QR Code**, **Card** & **Netbanking** tabs, live 5-minute countdown timer, and instant 30-day plan activation.
+* **Transaction History**: View past orders, order IDs, payment modes (`RAZORPAY` / `DEMO`), and statuses (`PAID`).
+
+| Plan Tier | Price | Key Included Features |
+|:---|:---:|:---|
+| **Free Starter** (`free`) | `₹0 / month` | Gemini & Groq standard routing, 50 AI chat requests/day, up to 3 RAG PDF documents, basic cost telemetry |
+| **Pro FinOps** (`pro`) | `₹499 / month` | Priority Gemini, Groq & OpenRouter routing, unlimited AI chat sessions, unlimited RAG PDF uploads & citations, full 10-scenario Evaluation Center, real-time Cost Analytics & alerts |
+| **Enterprise AI** (`enterprise`) | `₹1,999 / month` | Everything in Pro FinOps, dedicated rate-limit headroom, advanced AI Operations & failover logs, custom model routing policies, priority support & audit exports |
+
+### 4. Document Knowledge & RAG Center
 * Upload any multi-page PDF document (e.g. `sample_test.pdf` included in the root folder).
 * The engine chunks the document, stores embeddings, and displays chunk count and storage size.
 * Query the document directly in RAG mode to receive answers with grounded source citations and similarity scores.
 
-### 4. AI Evaluation Suite
+### 5. AI Evaluation Suite
 * Navigate to the **Evaluation Center**.
 * Click **Run All 10 Evaluations** to trigger automated benchmark testing across accuracy, hallucination resistance, prompt injection, code generation, and failover resilience.
 * Inspect the comprehensive scorecard with pass/fail status, provider telemetry, latency, and detailed output snippets.
@@ -350,6 +377,27 @@ Navigate to `http://localhost:5173` and register a new user account.
 | `GET` | `/api/evaluation/results` | Fetch historical evaluation runs & scores | Bearer Token |
 | `GET` | `/api/stats/overview` | Fetch token counts, cost & provider distribution | Bearer Token |
 | `GET` | `/api/operations/system-health` | Fetch provider status, latency & security logs | Bearer Token |
+
+### Billing & Health
+| Method | Endpoint | Description | Auth Required |
+|:---:|:---|:---|:---:|
+| `GET` | `/health` | Service health check (`{ status: 'ok' }`) | No |
+| `GET` | `/api/billing/status` | Get current plan, Razorpay config & transactions | Bearer Token |
+| `POST` | `/api/billing/create-order` | Create Razorpay or Demo order for Pro/Enterprise | Bearer Token |
+| `POST` | `/api/billing/verify` | Verify payment signature & activate 30-day plan | Bearer Token |
+| `POST` | `/api/billing/downgrade` | Switch back to Free Starter plan | Bearer Token |
+
+---
+
+## ☁️ Deploying on Render (Blueprint)
+
+This repository includes a [render.yaml](render.yaml) Blueprint that deploys both services on Render's **Free** tier:
+- **`optimodel-ai-backend`** (Node Web Service, `rootDir: backend`, `/health` check)
+- **`optimodel-ai-frontend`** (Static Site, `rootDir: frontend`, SPA rewrite `/* -> /index.html`, auto-wired `VITE_BACKEND_URL`)
+
+1. Open [https://dashboard.render.com](https://dashboard.render.com) -> **New + -> Blueprint**.
+2. Connect `Saikarthik19/OptiModel-AI` (`main` branch).
+3. Enter `MONGODB_URI`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` (and optionally `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET`) and click **Deploy Blueprint**.
 
 ---
 

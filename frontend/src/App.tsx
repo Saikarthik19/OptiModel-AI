@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, AuthContext } from './context/AuthContext';
+import { LanguageProvider } from './context/LanguageContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
@@ -10,6 +11,8 @@ import Evaluation from './pages/Evaluation';
 import CostTracking from './pages/CostTracking';
 import AIOperations from './pages/AIOperations';
 import Settings from './pages/Settings';
+import Billing from './pages/Billing';
+import PaymentGateway from './pages/PaymentGateway';
 
 const PrivateRoute = ({ children }: { children: React.ReactElement }) => {
   const auth = React.useContext(AuthContext);
@@ -21,8 +24,9 @@ const PrivateRoute = ({ children }: { children: React.ReactElement }) => {
 
 const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <Routes>
+    <LanguageProvider>
+      <AuthProvider>
+        <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route
@@ -81,9 +85,26 @@ const App: React.FC = () => {
             </PrivateRoute>
           }
         />
+        <Route
+          path="/billing"
+          element={
+            <PrivateRoute>
+              <Billing />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/payment"
+          element={
+            <PrivateRoute>
+              <PaymentGateway />
+            </PrivateRoute>
+          }
+        />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
-      </Routes>
-    </AuthProvider>
+        </Routes>
+      </AuthProvider>
+    </LanguageProvider>
   );
 };
 

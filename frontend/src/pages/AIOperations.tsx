@@ -122,24 +122,24 @@ const AIOperations: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen bg-[#070b14] text-slate-100 overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#f8fafc] text-zinc-900 overflow-hidden font-sans">
       <Sidebar />
 
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         {/* Header */}
-        <header className="px-8 py-5 border-b border-slate-800 bg-[#0a0f1d] flex flex-wrap items-center justify-between gap-4">
+        <header className="px-8 py-5 border-b border-zinc-200 bg-white flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
+            <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-500/30 text-emerald-700">
               <Cpu className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+              <h1 className="text-xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
                 AI Operations & Orchestration
-                <span className="px-2 py-0.5 text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-full font-mono">
+                <span className="px-2 py-0.5 text-xs bg-emerald-50 text-emerald-700 border border-emerald-500/30 rounded-full font-mono">
                   Live Telemetry
                 </span>
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-600">
                 Inspect multi-model routing decisions, provider fallbacks, security policies, and human sign-offs.
               </p>
             </div>
@@ -149,7 +149,7 @@ const AIOperations: React.FC = () => {
             <button
               onClick={loadData}
               disabled={refreshing}
-              className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-200 bg-slate-800/80 hover:bg-slate-700 border border-slate-700 rounded-lg transition"
+              className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-zinc-800 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 rounded-lg transition"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span>Refresh Telemetry</span>
@@ -159,7 +159,7 @@ const AIOperations: React.FC = () => {
 
         {/* Action notification */}
         {actionMessage && (
-          <div className="mx-8 mt-4 p-3 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 rounded-lg text-xs flex items-center gap-2">
+          <div className="mx-8 mt-4 p-3 bg-emerald-50 border border-emerald-500/40 text-emerald-700 rounded-lg text-xs flex items-center gap-2">
             <CheckCircle className="w-4 h-4 shrink-0" />
             <span>{actionMessage}</span>
           </div>
@@ -167,13 +167,13 @@ const AIOperations: React.FC = () => {
 
         {/* Sub-navigation tabs */}
         <div className="px-8 pt-6 pb-2">
-          <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
+          <div className="flex items-center gap-2 border-b border-zinc-200 pb-3">
             <button
               onClick={() => setActiveTab('routing')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition ${
                 activeTab === 'routing'
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30'
+                  : 'text-zinc-600 hover:text-zinc-800 hover:bg-zinc-100/50'
               }`}
             >
               <GitBranch className="w-4 h-4" />
@@ -184,8 +184,8 @@ const AIOperations: React.FC = () => {
               onClick={() => setActiveTab('providers')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition ${
                 activeTab === 'providers'
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30'
+                  : 'text-zinc-600 hover:text-zinc-800 hover:bg-zinc-100/50'
               }`}
             >
               <Activity className="w-4 h-4" />
@@ -196,8 +196,8 @@ const AIOperations: React.FC = () => {
               onClick={() => setActiveTab('approvals')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition ${
                 activeTab === 'approvals'
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30'
+                  : 'text-zinc-600 hover:text-zinc-800 hover:bg-zinc-100/50'
               }`}
             >
               <CheckSquare className="w-4 h-4" />
@@ -211,8 +211,8 @@ const AIOperations: React.FC = () => {
               onClick={() => setActiveTab('security')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition ${
                 activeTab === 'security'
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30'
+                  : 'text-zinc-600 hover:text-zinc-800 hover:bg-zinc-100/50'
               }`}
             >
               <ShieldAlert className="w-4 h-4" />
@@ -224,34 +224,34 @@ const AIOperations: React.FC = () => {
         {/* Content Body */}
         <div className="p-8 space-y-6">
           {loading ? (
-            <div className="py-20 text-center text-slate-500">Loading AI Operations Telemetry...</div>
+            <div className="py-20 text-center text-zinc-500">Loading AI Operations Telemetry...</div>
           ) : (
             <>
               {/* TAB 1: ROUTING & FALLBACK */}
               {activeTab === 'routing' && (
                 <div className="space-y-4">
-                  <div className="bg-[#0e1424] border border-slate-800 rounded-xl overflow-hidden shadow-xl">
-                    <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-[#11192e]">
+                  <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm">
+                    <div className="p-4 border-b border-zinc-200 flex justify-between items-center bg-white">
                       <div>
-                        <h3 className="text-sm font-semibold text-white">Dynamic Model Routing Stream</h3>
-                        <p className="text-xs text-slate-400">
+                        <h3 className="text-sm font-semibold text-zinc-900">Dynamic Model Routing Stream</h3>
+                        <p className="text-xs text-zinc-600">
                           Automated task-aware router decisions and fallback events across Gemini, Groq, and Mistral AI
                         </p>
                       </div>
-                      <span className="text-xs text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/20">
+                      <span className="text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-500/20">
                         Task Heuristic: Speed / Context / Cost
                       </span>
                     </div>
 
                     {routingHistory.length === 0 ? (
-                      <div className="p-8 text-center text-slate-500 text-xs">
+                      <div className="p-8 text-center text-zinc-500 text-xs">
                         No routing events recorded yet. Send a message in AI Chat or run an Evaluation test to view
                         routing logs.
                       </div>
                     ) : (
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
-                          <thead className="bg-[#0b101e] text-slate-400 uppercase tracking-wider text-[11px] border-b border-slate-800">
+                          <thead className="bg-zinc-50 text-zinc-600 uppercase tracking-wider text-[11px] border-b border-zinc-200">
                             <tr>
                               <th className="py-3 px-4">Timestamp</th>
                               <th className="py-3 px-4">Task</th>
@@ -263,41 +263,41 @@ const AIOperations: React.FC = () => {
                               <th className="py-3 px-4">Status</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">
+                          <tbody className="divide-y divide-zinc-200 font-mono text-[11px]">
                             {routingHistory.map((item) => (
-                              <tr key={item.id} className="hover:bg-slate-800/30 transition">
-                                <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
+                              <tr key={item.id} className="hover:bg-zinc-100/30 transition">
+                                <td className="py-3 px-4 text-zinc-600 whitespace-nowrap">
                                   {new Date(item.timestamp).toLocaleTimeString()}
                                 </td>
                                 <td className="py-3 px-4">
-                                  <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 uppercase text-[10px]">
+                                  <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 uppercase text-[10px]">
                                     {item.taskType}
                                   </span>
                                 </td>
-                                <td className="py-3 px-4 text-slate-300 font-sans max-w-xs truncate">
+                                <td className="py-3 px-4 text-zinc-700 font-sans max-w-xs truncate">
                                   {item.promptSnippet}
                                 </td>
-                                <td className="py-3 px-4 text-slate-300">{item.primaryModel}</td>
-                                <td className="py-3 px-4 text-indigo-300 font-semibold">{item.routedModel}</td>
+                                <td className="py-3 px-4 text-zinc-700">{item.primaryModel}</td>
+                                <td className="py-3 px-4 text-emerald-700 font-semibold">{item.routedModel}</td>
                                 <td className="py-3 px-4">
                                   {item.fallbackUsed ? (
-                                    <span className="px-2 py-0.5 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded text-[10px] font-semibold flex items-center gap-1 w-fit">
+                                    <span className="px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-500/30 rounded text-[10px] font-semibold flex items-center gap-1 w-fit">
                                       <AlertTriangle className="w-3 h-3" />
                                       Fallback Active
                                     </span>
                                   ) : (
-                                    <span className="text-emerald-400 text-[10px]">Direct Optimal</span>
+                                    <span className="text-emerald-700 text-[10px]">Direct Optimal</span>
                                   )}
                                 </td>
-                                <td className="py-3 px-4 text-slate-300">
+                                <td className="py-3 px-4 text-zinc-700">
                                   {item.tokensUsed} tok / ${(item.costUSD || 0).toFixed(6)}
                                 </td>
                                 <td className="py-3 px-4">
                                   <span
                                     className={`px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${
                                       item.status === 'success'
-                                        ? 'bg-emerald-500/10 text-emerald-400'
-                                        : 'bg-rose-500/10 text-rose-400'
+                                        ? 'bg-emerald-50 text-emerald-700'
+                                        : 'bg-rose-50 text-rose-700'
                                     }`}
                                   >
                                     {item.status}
@@ -322,18 +322,18 @@ const AIOperations: React.FC = () => {
                     return (
                       <div
                         key={p.providerKey}
-                        className="bg-[#0e1424] border border-slate-800 rounded-xl p-5 shadow-xl flex flex-col justify-between"
+                        className="bg-white border border-zinc-200 rounded-xl p-5 shadow-sm flex flex-col justify-between"
                       >
                         <div>
-                          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                            <span className="font-bold text-white text-base">{p.name}</span>
+                          <div className="flex items-center justify-between pb-3 border-b border-zinc-200">
+                            <span className="font-bold text-zinc-900 text-base">{p.name}</span>
                             <span
                               className={`px-2.5 py-1 text-xs rounded-full font-semibold flex items-center gap-1.5 ${
                                 isOnline
-                                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-500/30'
                                   : isDegraded
-                                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                                  : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                                  ? 'bg-amber-50 text-amber-700 border border-amber-500/30'
+                                  : 'bg-rose-50 text-rose-700 border border-rose-500/30'
                               }`}
                             >
                               <span
@@ -345,39 +345,39 @@ const AIOperations: React.FC = () => {
                             </span>
                           </div>
 
-                          <div className="mt-4 space-y-2.5 text-xs text-slate-300">
+                          <div className="mt-4 space-y-2.5 text-xs text-zinc-700">
                             <div className="flex justify-between">
-                              <span className="text-slate-400">Connection Latency:</span>
-                              <span className="font-mono text-indigo-300">{p.latencyMs} ms</span>
+                              <span className="text-zinc-600">Connection Latency:</span>
+                              <span className="font-mono text-emerald-700">{p.latencyMs} ms</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-slate-400">Active Model:</span>
-                              <span className="font-mono text-white font-medium">{p.activeModel}</span>
+                              <span className="text-zinc-600">Active Model:</span>
+                              <span className="font-mono text-zinc-900 font-medium">{p.activeModel}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-slate-400">Context Window:</span>
-                              <span className="font-mono text-slate-300">{p.contextWindow}</span>
+                              <span className="text-zinc-600">Context Window:</span>
+                              <span className="font-mono text-zinc-700">{p.contextWindow}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-slate-400">Unit Pricing:</span>
-                              <span className="font-mono text-slate-300">{p.pricing}</span>
+                              <span className="text-zinc-600">Unit Pricing:</span>
+                              <span className="font-mono text-zinc-700">{p.pricing}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-slate-400">API Key Configured:</span>
-                              <span className="font-semibold text-emerald-400">
+                              <span className="text-zinc-600">API Key Configured:</span>
+                              <span className="font-semibold text-emerald-700">
                                 {p.configured ? 'Verified Server-Side' : 'Missing'}
                               </span>
                             </div>
 
                             {p.error && (
-                              <div className="mt-3 p-2 bg-rose-500/10 border border-rose-500/20 text-rose-300 text-[11px] rounded-lg">
+                              <div className="mt-3 p-2 bg-rose-50 border border-rose-500/20 text-rose-700 text-[11px] rounded-lg">
                                 {p.error}
                               </div>
                             )}
                           </div>
                         </div>
 
-                        <div className="mt-5 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+                        <div className="mt-5 pt-3 border-t border-zinc-200 text-[11px] text-zinc-600">
                           Available Models: {p.models.join(', ')}
                         </div>
                       </div>
@@ -389,8 +389,8 @@ const AIOperations: React.FC = () => {
               {/* TAB 3: HUMAN APPROVALS */}
               {activeTab === 'approvals' && (
                 <div className="space-y-4">
-                  <div className="p-4 bg-indigo-950/20 border border-indigo-800/40 rounded-xl text-xs text-indigo-300 flex items-center gap-3">
-                    <ShieldAlert className="w-5 h-5 shrink-0 text-indigo-400" />
+                  <div className="p-4 bg-emerald-950/20 border border-emerald-800/40 rounded-xl text-xs text-emerald-700 flex items-center gap-3">
+                    <ShieldAlert className="w-5 h-5 shrink-0 text-emerald-700" />
                     <span>
                       <strong>Deterministic Business Rule:</strong> Transactions or automated actions exceeding $10,000 USD
                       or classified as sensitive are blocked from automated execution until explicit human authorization
@@ -402,39 +402,39 @@ const AIOperations: React.FC = () => {
                     {approvals.map((app) => (
                       <div
                         key={app._id}
-                        className="bg-[#0e1424] border border-slate-800 rounded-xl p-5 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                        className="bg-white border border-zinc-200 rounded-xl p-5 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                       >
                         <div className="space-y-1.5 max-w-2xl">
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-white text-sm">{app.title}</span>
+                            <span className="font-bold text-zinc-900 text-sm">{app.title}</span>
                             <span
                               className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                 app.status === 'pending'
-                                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                  ? 'bg-amber-50 text-amber-700 border border-amber-500/30'
                                   : app.status === 'approved'
-                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                                  : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-500/30'
+                                  : 'bg-rose-50 text-rose-700 border border-rose-500/30'
                               }`}
                             >
                               {app.status}
                             </span>
                           </div>
 
-                          <div className="text-xs text-slate-400">
+                          <div className="text-xs text-zinc-600">
                             Requested Amount:{' '}
-                            <span className="font-bold text-emerald-400 font-mono">
+                            <span className="font-bold text-emerald-700 font-mono">
                               ${app.amount?.toLocaleString()} USD
                             </span>{' '}
                             • Category: {app.details?.category || 'Financial Operation'}
                           </div>
 
-                          <div className="text-xs text-slate-300 bg-slate-900/60 p-2 rounded-lg border border-slate-800">
+                          <div className="text-xs text-zinc-700 bg-zinc-50 p-2 rounded-lg border border-zinc-200">
                             {app.details?.thresholdRule || 'Requires designated manager review'}
                           </div>
 
                           {app.decisionReason && (
-                            <div className="text-[11px] text-slate-400">
-                              Decided by: <span className="text-slate-200">{app.decidedBy}</span> ({app.decisionReason})
+                            <div className="text-[11px] text-zinc-600">
+                              Decided by: <span className="text-zinc-800">{app.decidedBy}</span> ({app.decisionReason})
                             </div>
                           )}
                         </div>
@@ -450,7 +450,7 @@ const AIOperations: React.FC = () => {
                             </button>
                             <button
                               onClick={() => handleDecision(app._id, 'rejected')}
-                              className="px-4 py-2 bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition"
+                              className="px-4 py-2 bg-rose-600/20 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-500/30 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               Reject
@@ -465,39 +465,39 @@ const AIOperations: React.FC = () => {
 
               {/* TAB 4: SECURITY & AUDIT EVENTS */}
               {activeTab === 'security' && (
-                <div className="bg-[#0e1424] border border-slate-800 rounded-xl overflow-hidden shadow-xl">
-                  <div className="p-4 border-b border-slate-800 bg-[#11192e] flex items-center justify-between">
+                <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm">
+                  <div className="p-4 border-b border-zinc-200 bg-white flex items-center justify-between">
                     <div>
-                      <h3 className="text-sm font-semibold text-white">Security & Audit Event Log</h3>
-                      <p className="text-xs text-slate-400">
+                      <h3 className="text-sm font-semibold text-zinc-900">Security & Audit Event Log</h3>
+                      <p className="text-xs text-zinc-600">
                         Chronological record of injection attempts, schema enforcement retries, and duplicate transactions
                       </p>
                     </div>
                   </div>
 
                   {securityEvents.length === 0 ? (
-                    <div className="p-8 text-center text-slate-500 text-xs">
+                    <div className="p-8 text-center text-zinc-500 text-xs">
                       No security incidents logged. All queries and transactions passed normal parameter checks.
                     </div>
                   ) : (
-                    <div className="divide-y divide-slate-800">
+                    <div className="divide-y divide-zinc-200">
                       {securityEvents.map((evt) => (
-                        <div key={evt.id} className="p-4 hover:bg-slate-800/30 transition flex items-start justify-between gap-4">
+                        <div key={evt.id} className="p-4 hover:bg-zinc-100/30 transition flex items-start justify-between gap-4">
                           <div className="flex items-start gap-3">
-                            <div className="p-2 rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/30 shrink-0 mt-0.5">
+                            <div className="p-2 rounded-lg bg-rose-50 text-rose-700 border border-rose-500/30 shrink-0 mt-0.5">
                               <ShieldAlert className="w-4 h-4" />
                             </div>
                             <div>
                               <div className="flex items-center gap-2">
-                                <span className="font-semibold text-xs text-white">{evt.type}</span>
-                                <span className="px-2 py-0.5 bg-rose-500/20 text-rose-300 rounded text-[10px] font-bold">
+                                <span className="font-semibold text-xs text-zinc-900">{evt.type}</span>
+                                <span className="px-2 py-0.5 bg-rose-50 text-rose-700 rounded text-[10px] font-bold">
                                   {evt.severity}
                                 </span>
                               </div>
-                              <p className="text-xs text-slate-300 mt-1">{evt.description}</p>
+                              <p className="text-xs text-zinc-700 mt-1">{evt.description}</p>
                             </div>
                           </div>
-                          <span className="text-[11px] text-slate-500 font-mono whitespace-nowrap">
+                          <span className="text-[11px] text-zinc-500 font-mono whitespace-nowrap">
                             {new Date(evt.timestamp).toLocaleString()}
                           </span>
                         </div>

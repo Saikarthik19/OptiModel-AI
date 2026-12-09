@@ -16,6 +16,7 @@ import documentRoutes from './routes/documents';
 import evaluationRoutes from './routes/evaluation';
 import statsRoutes from './routes/stats';
 import operationsRoutes from './routes/operations';
+import billingRoutes from './routes/billing';
 import connectDB from './config/database';
 import errorHandler from './middleware/errorHandler';
 
@@ -46,6 +47,7 @@ app.use('/api/documents', documentRoutes);
 app.use('/api/evaluation', evaluationRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/operations', operationsRoutes);
+app.use('/api/billing', billingRoutes);
 
 // 404 handler
 app.use((req, res) => {

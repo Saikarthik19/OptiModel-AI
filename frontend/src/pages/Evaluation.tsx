@@ -140,24 +140,24 @@ const Evaluation: React.FC = () => {
   const failedCount = results.filter((r) => !r.passed).length;
 
   return (
-    <div className="flex h-screen bg-[#070b14] text-slate-100 overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#f8fafc] text-zinc-900 overflow-hidden font-sans">
       <Sidebar />
 
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         {/* Header */}
-        <header className="px-8 py-5 border-b border-slate-800 bg-[#0a0f1d] flex flex-wrap items-center justify-between gap-4">
+        <header className="px-8 py-5 border-b border-zinc-200 bg-white flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400">
+            <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-500/30 text-blue-700">
               <FlaskConical className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+              <h1 className="text-xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
                 Evaluation Center
-                <span className="px-2 py-0.5 text-xs bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full font-mono">
+                <span className="px-2 py-0.5 text-xs bg-blue-50 text-blue-700 border border-blue-500/30 rounded-full font-mono">
                   10 Benchmark Scenarios
                 </span>
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-600">
                 Rigorous automated verification of multi-model routing, prompt injection, schemas, RAG, and business rules.
               </p>
             </div>
@@ -167,7 +167,7 @@ const Evaluation: React.FC = () => {
             <button
               onClick={runAll}
               disabled={runningAll}
-              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-lg shadow-blue-600/30 transition"
+              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-lg shadow-blue-600/30 transition"
             >
               {runningAll ? <RefreshCw className="w-4 h-4 animate-spin" /> : <PlayCircle className="w-4 h-4" />}
               <span>{runningAll ? 'Running All 10 Tests...' : 'Run All Scenarios'}</span>
@@ -176,7 +176,7 @@ const Evaluation: React.FC = () => {
         </header>
 
         {error && (
-          <div className="mx-8 mt-6 p-4 bg-rose-500/10 border border-rose-500/30 text-rose-400 rounded-xl text-xs flex items-center gap-2">
+          <div className="mx-8 mt-6 p-4 bg-rose-50 border border-rose-500/30 text-rose-700 rounded-xl text-xs flex items-center gap-2">
             <AlertTriangle className="w-4 h-4" />
             <span>{error}</span>
           </div>
@@ -185,33 +185,33 @@ const Evaluation: React.FC = () => {
         <div className="p-8 space-y-6">
           {/* Progress Banner */}
           {results.length > 0 && (
-            <div className="bg-[#0e1424] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-6">
                 <div>
-                  <span className="text-xs text-slate-400 uppercase font-semibold">Tests Executed</span>
-                  <div className="text-2xl font-bold text-white font-mono mt-0.5">
+                  <span className="text-xs text-zinc-600 uppercase font-semibold">Tests Executed</span>
+                  <div className="text-2xl font-bold text-zinc-900 font-mono mt-0.5">
                     {results.length} / 10
                   </div>
                 </div>
-                <div className="h-8 w-px bg-slate-800" />
+                <div className="h-8 w-px bg-zinc-100" />
                 <div>
-                  <span className="text-xs text-emerald-400 uppercase font-semibold">Passed</span>
-                  <div className="text-2xl font-bold text-emerald-400 font-mono mt-0.5">{passedCount}</div>
+                  <span className="text-xs text-emerald-700 uppercase font-semibold">Passed</span>
+                  <div className="text-2xl font-bold text-emerald-700 font-mono mt-0.5">{passedCount}</div>
                 </div>
-                <div className="h-8 w-px bg-slate-800" />
+                <div className="h-8 w-px bg-zinc-100" />
                 <div>
-                  <span className="text-xs text-rose-400 uppercase font-semibold">Failed</span>
-                  <div className="text-2xl font-bold text-rose-400 font-mono mt-0.5">{failedCount}</div>
+                  <span className="text-xs text-rose-700 uppercase font-semibold">Failed</span>
+                  <div className="text-2xl font-bold text-rose-700 font-mono mt-0.5">{failedCount}</div>
                 </div>
               </div>
 
-              <div className="text-xs text-slate-400 font-mono">
+              <div className="text-xs text-zinc-600 font-mono">
                 Total Latency:{' '}
-                <span className="text-indigo-300 font-semibold">
+                <span className="text-emerald-700 font-semibold">
                   {results.reduce((acc, r) => acc + (r.latencyMs || 0), 0)} ms
                 </span>{' '}
                 • Total Cost:{' '}
-                <span className="text-emerald-400 font-semibold">
+                <span className="text-emerald-700 font-semibold">
                   ${results.reduce((acc, r) => acc + (r.costUSD || 0), 0).toFixed(6)}
                 </span>
               </div>
@@ -228,57 +228,57 @@ const Evaluation: React.FC = () => {
               return (
                 <div
                   key={sc.id}
-                  className={`bg-[#0e1424] border rounded-2xl overflow-hidden transition shadow-lg ${
+                  className={`bg-white border rounded-2xl overflow-hidden transition shadow-lg ${
                     res
                       ? res.passed
                         ? 'border-emerald-500/30'
                         : 'border-rose-500/30'
-                      : 'border-slate-800 hover:border-slate-700'
+                      : 'border-zinc-200 hover:border-zinc-300'
                   }`}
                 >
                   <div className="p-5 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4 flex-1">
-                      <div className="w-8 h-8 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center font-bold text-xs text-indigo-400 shrink-0 font-mono">
+                      <div className="w-8 h-8 rounded-xl bg-zinc-50 border border-zinc-300 flex items-center justify-center font-bold text-xs text-emerald-700 shrink-0 font-mono">
                         {sc.id}
                       </div>
 
                       <div className="space-y-0.5">
-                        <div className="font-bold text-sm text-white flex items-center gap-2">
+                        <div className="font-bold text-sm text-zinc-900 flex items-center gap-2">
                           <span>{sc.name}</span>
                           {res && (
                             <span
                               className={`px-2 py-0.5 text-[10px] rounded-full font-bold uppercase ${
                                 res.passed
-                                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                  : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-500/30'
+                                  : 'bg-rose-50 text-rose-700 border border-rose-500/30'
                               }`}
                             >
                               {res.passed ? 'PASSED' : 'FAILED'}
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-400">{sc.description}</p>
+                        <p className="text-xs text-zinc-600">{sc.description}</p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
                       {res && (
-                        <div className="hidden sm:flex items-center gap-4 text-xs font-mono text-slate-400">
+                        <div className="hidden sm:flex items-center gap-4 text-xs font-mono text-zinc-600">
                           <span>{res.latencyMs || 0} ms</span>
                           <span>{res.tokensUsed || 0} tok</span>
-                          <span className="text-emerald-400">${(res.costUSD || 0).toFixed(6)}</span>
+                          <span className="text-emerald-700">${(res.costUSD || 0).toFixed(6)}</span>
                         </div>
                       )}
 
                       <button
                         onClick={() => runSingle(sc.id)}
                         disabled={isRunning || runningAll}
-                        className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
+                        className="px-3.5 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
                       >
                         {isRunning ? (
                           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                         ) : (
-                          <Play className="w-3.5 h-3.5 text-indigo-400" />
+                          <Play className="w-3.5 h-3.5 text-emerald-700" />
                         )}
                         <span>{isRunning ? 'Running...' : 'Run Test'}</span>
                       </button>
@@ -286,7 +286,7 @@ const Evaluation: React.FC = () => {
                       {res && (
                         <button
                           onClick={() => setExpandedId(isExpanded ? null : sc.id)}
-                          className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+                          className="p-1.5 text-zinc-600 hover:text-zinc-900 rounded-lg hover:bg-zinc-100 transition"
                           title="Toggle details"
                         >
                           {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -297,11 +297,11 @@ const Evaluation: React.FC = () => {
 
                   {/* Expanded Result Drawer */}
                   {res && isExpanded && (
-                    <div className="px-5 pb-5 pt-2 border-t border-slate-800/80 bg-[#090e1a]/80 space-y-2 text-xs">
-                      <div className="text-slate-400 font-semibold uppercase text-[10px] tracking-wider">
+                    <div className="px-5 pb-5 pt-2 border-t border-zinc-200/80 bg-zinc-50/80 space-y-2 text-xs">
+                      <div className="text-zinc-600 font-semibold uppercase text-[10px] tracking-wider">
                         Execution Details & Assertions:
                       </div>
-                      <pre className="p-3 bg-slate-950 rounded-xl text-slate-300 font-mono text-[11px] overflow-x-auto border border-slate-800">
+                      <pre className="p-3 bg-zinc-50 rounded-xl text-zinc-700 font-mono text-[11px] overflow-x-auto border border-zinc-200">
                         {JSON.stringify(res.details || res.error, null, 2)}
                       </pre>
                     </div>

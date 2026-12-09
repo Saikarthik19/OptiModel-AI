@@ -68,6 +68,7 @@ router.get('/dashboard', protect, async (req: Request, res: Response) => {
       recentConversations,
       recentDocuments,
       recentEvaluations,
+      timelineMessages,
     ] = await Promise.all([
       Conversation.countDocuments({ userId }),
       Message.countDocuments({ userId }),
@@ -76,7 +77,30 @@ router.get('/dashboard', protect, async (req: Request, res: Response) => {
       Conversation.find({ userId }).sort({ updatedAt: -1 }).limit(5).lean(),
       Document.find({ userId }).sort({ createdAt: -1 }).limit(5).lean(),
       EvaluationResult.find({ userId }).sort({ createdAt: -1 }).limit(5).lean(),
+      Message.find({ userId: userObjectId, role: 'assistant' })
+        .sort({ createdAt: -1 })
+        .limit(30)
+        .select('createdAt inputTokens outputTokens model estimatedCost')
+        .lean(),
     ]);
+
+    const usageTimeline = timelineMessages
+      .slice()
+      .reverse()
+      .map((m: any) => {
+        const dt = new Date(m.createdAt);
+        const time = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const inputTokens = m.inputTokens || 0;
+        const outputTokens = m.outputTokens || 0;
+        return {
+          time,
+          fullTime: dt.toISOString(),
+          inputTokens,
+          outputTokens,
+          totalTokens: inputTokens + outputTokens,
+          model: m.model || 'unknown',
+        };
+      });
 
     // Token aggregation
     const tokenAgg = await Message.aggregate([
@@ -152,6 +176,7 @@ router.get('/dashboard', protect, async (req: Request, res: Response) => {
         tokens: m.tokens,
         costUSD: Number((m.cost || 0).toFixed(6)),
       })),
+      usageTimeline,
       providerStats: [
         {
           name: 'Google Gemini',
