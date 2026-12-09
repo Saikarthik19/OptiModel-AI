@@ -106,7 +106,7 @@ export const postMessage = async (req: Request, res: Response, next: NextFunctio
     if (!validation.success) {
       return res.status(400).json({ message: 'Invalid message', errors: validation.error.errors });
     }
-    const { content, model: requestedModel, useRAG, documentId } = validation.data;
+    const { content, model: requestedModel, useRAG, documentId, language } = validation.data;
     const userId = (req as any).user.id;
     const conversationId = req.params.id;
 
@@ -168,12 +168,23 @@ export const postMessage = async (req: Request, res: Response, next: NextFunctio
       }
     }
 
+    // Apply selected UI language instruction so AI responds in the user's chosen language
+    const LANGUAGE_NAMES: Record<string, string> = {
+      hi: 'Hindi (हिन्दी)',
+      te: 'Telugu (తెలుగు)',
+      es: 'Spanish (Español)',
+      fr: 'French (Français)',
+    };
+    if (language && language !== 'en' && LANGUAGE_NAMES[language]) {
+      promptToRun = `Respond entirely in ${LANGUAGE_NAMES[language]}. Keep code snippets in their programming language, but write all explanations, headings, and prose in ${LANGUAGE_NAMES[language]}.\n\n${promptToRun}`;
+    }
+
     // Stage 3: LLM Generation via Multi-Model Router with Fallback
     const estimatedInputTokens = estimateTokens(promptToRun);
     let llmResp;
     try {
       llmResp = await generateWithFallback(promptToRun, {
-        prompt: promptToRun,
+        prompt: content,
         tokenCount: estimatedInputTokens,
         forceModel: requestedModel && requestedModel !== 'auto' ? requestedModel : undefined,
         isRAG: !!useRAG,

@@ -59,7 +59,7 @@ const AVAILABLE_MODELS = [
 
 const Chat: React.FC = () => {
   const auth = useContext(AuthContext);
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -177,6 +177,7 @@ const Chat: React.FC = () => {
         content: userText,
         model: selectedModel,
         useRAG,
+        language,
       });
 
       const { assistantMessage } = res.data;
@@ -224,7 +225,7 @@ const Chat: React.FC = () => {
                   onClick={() => setActiveConvId(c._id)}
                   className={`group flex items-center justify-between p-3 rounded-xl cursor-pointer transition text-xs ${
                     isActive
-                      ? 'bg-gradient-to-r from-emerald-900/60 to-teal-900/40 border border-emerald-500/40 text-zinc-900 font-medium shadow-md'
+                      ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-800'
                   }`}
                 >
@@ -257,7 +258,7 @@ const Chat: React.FC = () => {
             <div className="flex items-center gap-3">
               <span className="text-xs text-zinc-600 font-medium flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-emerald-700" />
-                Model:
+                {t('chat.model')}:
               </span>
               <select
                 value={selectedModel}
@@ -282,7 +283,7 @@ const Chat: React.FC = () => {
               />
               <span className={`font-semibold flex items-center gap-1.5 ${useRAG ? 'text-teal-700' : 'text-zinc-600'}`}>
                 <FileText className="w-3.5 h-3.5" />
-                RAG Document Knowledge
+                {t('chat.ragToggle')}
               </span>
             </label>
           </div>
@@ -468,7 +469,7 @@ const Chat: React.FC = () => {
                       handleSendMessage();
                     }
                   }}
-                  placeholder="Ask OptiModel AI anything... (Shift+Enter for newline)"
+                  placeholder={t('chat.placeholder')}
                   className="w-full bg-transparent text-xs text-zinc-900 placeholder-zinc-400 resize-none focus:outline-none"
                 />
               </div>
@@ -479,7 +480,7 @@ const Chat: React.FC = () => {
                 className="h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 transition shrink-0"
               >
                 <Send className="w-4 h-4" />
-                <span>Send</span>
+                <span>{t('chat.send')}</span>
               </button>
             </form>
           </div>

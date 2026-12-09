@@ -13,6 +13,7 @@ export const postMessageSchema = z.object({
   model: z.string().optional(),
   useRAG: z.boolean().optional(),
   documentId: z.string().optional(),
+  language: z.enum(['en', 'hi', 'te', 'es', 'fr']).optional(),
 });
 
 export const paginationSchema = z.object({
